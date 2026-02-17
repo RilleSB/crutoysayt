@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>❄️ Кризис кремния by Андрей Родионов, ИП-23</title>
+  <!-- шрифт Inter от Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0d10;
+      color: #e9f1f5;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      background-image: radial-gradient(circle at 20% 30%, rgba(20, 60, 90, 0.2) 0%, transparent 25%),
+                      radial-gradient(circle at 80% 70%, rgba(180, 60, 80, 0.08) 0%, transparent 30%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 1280px;
+      width: 100%;
+    }
+
+    /* шапка – ледяной удар */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    .badge {
+      background: rgba(255, 70, 70, 0.18);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 120, 120, 0.4);
+      color: #ffa7a7;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 0 12px rgba(255, 80, 80, 0.2);
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      background: linear-gradient(to right, #f0f9ff, #b4d0e6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.8rem;
+      line-height: 1.1;
+      text-shadow: 0 0 20px rgba(70, 160, 255, 0.3);
+    }
+
+    .subhead {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #a3c1d4;
+      max-width: 720px;
+      margin: 0.5rem auto 0;
+      border-bottom: 1px dashed #3e5764;
+      padding-bottom: 1.8rem;
+    }
+
+    /* индикатор тренда */
+    .trend {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      background: rgba(18, 28, 36, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid #2e4a55;
+      border-radius: 64px;
+      padding: 0.8rem 2rem;
+      margin-top: 1.2rem;
+    }
+
+    .trend-item {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .trend-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: #98b1bd;
+    }
+
+    .trend-value {
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #ffae70;
+    }
+
+    .trend-unit {
+      font-size: 0.9rem;
+      color: #c0d3dd;
+    }
+
+    /* карточки товаров */
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin: 3rem 0 1.5rem;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title span {
+      background: #1f3a48;
+      padding: 0.2rem 0.9rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      color: #b4e6ff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: #111a1f;
+      border: 1px solid #263b44;
+      border-radius: 36px;
+      padding: 1.8rem 1.5rem;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 10px 25px -10px rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+    }
+
+    .product-card:hover {
+      border-color: #5f9ea0;
+      transform: translateY(-8px);
+      background: #0f1c22;
+      box-shadow: 0 18px 30px -8px rgba(0, 180, 200, 0.15);
+    }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 1.7rem;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #dbeef2;
+    }
+
+    .price-area {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0.75rem 0 0.2rem;
+    }
+
+    .old-price {
+      font-size: 1.2rem;
+      color: #a0b6be;
+      text-decoration: line-through;
+      text-decoration-color: #ff7f7f;
+      text-decoration-thickness: 2px;
+    }
+
+    .new-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffc857;
+    }
+
+    .currency {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #bedee7;
+    }
+
+    .price-diff {
+      background: #b22b3d;
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-block;
+      color: white;
+      margin-top: 0.6rem;
+      border: 1px solid #ff8282;
+      align-self: flex-start;
+    }
+
+    .spec {
+      margin-top: 1.2rem;
+      color: #aac3cd;
+      font-size: 0.95rem;
+      border-top: 1px solid #2a404a;
+      padding-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .spec i {
+      font-style: normal;
+      background: #1e3138;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+    }
+
+    /* график — эмоциональный */
+    .graph-block {
+      margin: 4rem 0 2.5rem;
+      background: #0c151b;
+      border-radius: 48px;
+      padding: 2rem 2rem 1.8rem;
+      border: 1px solid #36626b;
+      box-shadow: inset 0 0 20px rgba(0,20,30,0.8);
+    }
+
+    .graph-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .graph-bars {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      margin: 2rem 0 0.5rem;
+    }
+
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 70px;
+    }
+
+    .bar-label {
+      margin-top: 10px;
+      color: #95b6c2;
+    }
+
+    .bar {
+      width: 30px;
+      background: linear-gradient(to top, #2f7e8c, #53bbca);
+      border-radius: 12px 12px 4px 4px;
+      transition: height 0.3s;
+      box-shadow: 0 -2px 12px #44c0d0;
+    }
+
+    .bar1 { height: 80px; }
+    .bar2 { height: 120px; }
+    .bar3 { height: 190px; }
+    .bar4 { height: 240px; }
+    .bar5 { height: 290px; }
+
+    /* футер */
+    .footer {
+      margin-top: 5rem;
+      text-align: center;
+      color: #7096a2;
+      font-size: 0.95rem;
+      border-top: 1px solid #21353d;
+      padding-top: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2.4rem; }
+      .subhead { font-size: 1.1rem; }
+      .trend { flex-direction: column; gap: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ХЕДЕР — холодная волна -->
+    <div class="header">
+      <div class="badge">⚠️ РЫНОК В ШОКЕ</div>
+      <h1>Кремниевый шторм, Выполнено: Родионов Андрей ИП-23</h1>
+      <div class="subhead">
+        Комплектующие бьют рекорды. Каждую неделю — новый прайс.
+      </div>
+      
+      <!-- индикатор паники -->
+      <div class="trend">
+        <div class="trend-item">
+          <span class="trend-label">📈 CPI электроники</span>
+          <span class="trend-value">+22%</span>
+          <span class="trend-unit">за полгода</span>
+        </div>
+        <div class="trend-item">
+          <span class="trend-label">⚡ дефицит wafers</span>
+          <span class="trend-value">пик</span>
+          <span class="trend-unit">2025</span>
+        </div>
+        <div class="trend-item">
+          <span class="trend-label">🔥 переплата</span>
+          <span class="trend-value">до 65%</span>
+          <span class="trend-unit">от MSRP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ОСНОВНОЕ — карточки с ценами -->
+    <div class="section-title">
+      🧊 Железо, которое жгло карманы <span>прайс‑апдейт: февраль</span>
+    </div>
+    
+    <div class="grid">
+      <!-- видеокарта -->
+      <div class="product-card">
+        <div class="product-name">RTX 5090</div>
+        <div class="price-area">
+          <span class="old-price">₽149 990</span>
+          <span class="new-price">₽219 900</span>
+          <span class="currency"></span>
+        </div>
+        <div class="price-diff">🔥 +46% за 4 недели</div>
+        <div class="spec">
+          <i>32GB GDDR7</i>
+          <i>450W</i>
+          <i>нет в наличии</i>
+        </div>
+      </div>
+      <!-- процессор -->
+      <div class="product-card">
+        <div class="product-name">Ryzen 9 9950X</div>
+        <div class="price-area">
+          <span class="old-price">₽79 900</span>
+          <span class="new-price">₽109 990</span>
+        </div>
+        <div class="price-diff">📊 +37% (биржи)</div>
+        <div class="spec">
+          <i>16C/32T</i>
+          <i>AM5</i>
+          <i>дефицит</i>
+        </div>
+      </div>
+      <!-- оператива -->
+      <div class="product-card">
+        <div class="product-name">DDR5 32GB</div>
+        <div class="price-area">
+          <span class="old-price">₽16 500</span>
+          <span class="new-price">₽24 800</span>
+        </div>
+        <div class="price-diff">💸 +50% к прошлому году</div>
+        <div class="spec">
+          <i>6000MHz</i>
+          <i>CL30</i>
+          <i>RGB</i>
+        </div>
+      </div>
+      <!-- SSD -->
+      <div class="product-card">
+        <div class="product-name">SSD 2TB NVMe</div>
+        <div class="price-area">
+          <span class="old-price">₽13 300</span>
+          <span class="new-price">₽19 990</span>
+        </div>
+        <div class="price-diff">🧨 +50% за квартал</div>
+        <div class="spec">
+          <i>PCIe 5.0</i>
+          <i>10GB/s</i>
+        </div>
+      </div>
+      <!-- блок питания -->
+      <div class="product-card">
+        <div class="product-name">БП 1200W</div>
+        <div class="price-area">
+          <span class="old-price">₽22 500</span>
+          <span class="new-price">₽33 990</span>
+        </div>
+        <div class="price-diff">⚡ ATX 3.1 +28%</div>
+        <div class="spec">
+          <i>Platinum</i>
+          <i>12VHPWR</i>
+        </div>
+      </div>
+      <!-- материнка -->
+      <div class="product-card">
+        <div class="product-name">X870E</div>
+        <div class="price-area">
+          <span class="old-price">₽48 900</span>
+          <span class="new-price">₽67 500</span>
+        </div>
+        <div class="price-diff">🔌 +38% чипсеты</div>
+        <div class="spec">
+          <i>DDR5</i>
+          <i>PCIe 5.0</i>
+          <i>WiFi 7</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- БЛОК ГРАФИКА / ЭМОЦИОНАЛЬНЫЙ ДЭШБОРД -->
+    <div class="graph-block">
+      <div class="graph-title">
+        📉 Индекс доступности геймера — минимум за 5 лет
+        <span style="font-size:0.9rem; background: #2b4851; padding: 4px 12px; border-radius: 40px;">январь 2026</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+        <p style="color:#b1d7e3; max-width: 500px;">
+          Стоимость среднестатистической сборки (RTX 5070 + i7) обогнала инфляцию в 4.2 раза.
+          Спрос падает, но цены не думают откатываться.
+        </p>
+        <div style="background: #a51b2b; color: white; padding: 0.3rem 1.8rem; border-radius: 60px; font-weight: 700; margin-top: 6px;">
+          🆘 -32% покупательной способности
+        </div>
+      </div>
+      
+      <div class="graph-bars">
+        <div class="bar-item">
+          <div class="bar bar1"></div>
+          <span class="bar-label">2022</span>
+        </div>
+        <div class="bar-item">
+          <div class="bar bar2"></div>
+          <span class="bar-label">2023</span>
+        </div>
+        <div class="bar-item">
+          <div class="bar bar3"></div>
+          <span class="bar-label">2024</span>
+        </div>
+        <div class="bar-item">
+          <div class="bar bar4"></div>
+          <span class="bar-label">2025</span>
+        </div>
+        <div class="bar-item">
+          <div class="bar bar5"></div>
+          <span class="bar-label">2026</span>
+        </div>
+      </div>
+      <div style="text-align: right; color: #73a5b2; font-size: 0.8rem; margin-top: 6px;">
+        * средняя цена видеокарт high-end (усл. ед.)
+      </div>
+    </div>
+
+    <!-- предупреждение / мотивация -->
+    <div style="display: flex; justify-content: center; margin: 2.5rem 0 1rem;">
+      <div style="background: linear-gradient(145deg, #121f25, #0d181e); padding: 1.5rem 2.2rem; border-radius: 80px; border: 1px solid #496d78; box-shadow: 0 0 30px #1e3a44;">
+        <span style="font-size: 1.4rem; font-weight: 700; letter-spacing: -0.5px; color: #e9f4f7;">
+          ⏳  Следующее подорожание — через 6 дней  
+        </span>
+        <span style="background: #cf3a4b; margin-left: 1rem; padding: 0.4rem 1.3rem; border-radius: 50px; font-weight: 700; display: inline-block;">
+          таможня +15%
+        </span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2026 · кризис комплектующих · все цены указаны с учетом текущего курса и ажиотажа</p>
+      <p style="margin-top: 0.5rem; opacity: 0.7;">❄️ собери ПК сейчас — потом будет поздно</p>
+    </div>
+
+  </div>
+</body>
+</html>
